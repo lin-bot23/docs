@@ -1,45 +1,50 @@
 ---
-title: "Cuenta de Comfy: eliminar la cuenta y los datos"
+title: "Eliminar una cuenta de Comfy: desde la aplicación o por correo"
 sidebarTitle: Eliminar cuenta
-description: "Solicita por correo la eliminación permanente de una cuenta de Comfy, revisa qué datos se borran y qué conviene guardar antes."
-translationSourceHash: 6583fb7d
+description: "Elimina tu cuenta de Comfy desde Comfy Cloud o por correo, revisa qué se borra y qué se conserva, y qué respaldar antes."
+translationSourceHash: f2ce6bd3
 translationFrom: account/delete-account.mdx
 ---
 
 <Warning>
-La eliminación de la cuenta es permanente y no se puede deshacer. Todos tus datos, flujos de trabajo y configuraciones se eliminarán de forma permanente.
+La eliminación de la cuenta es permanente y no se puede deshacer.
 </Warning>
 
 ## Antes de eliminar
 
-Antes de eliminar la cuenta, ten en cuenta lo siguiente:
+- **Respalda tu trabajo**: en Comfy Cloud, los archivos que subes y las salidas generadas viven en tu cuenta. Descarga lo que quieras conservar.
+- **Finaliza los planes de pago**: un plan personal de pago bloquea la eliminación hasta que termine. Liquida primero cualquier pago pendiente o fallido.
+- **Transfiere los espacios de trabajo en equipo**: solo puedes eliminar tu cuenta después de eliminar los espacios de trabajo en equipo de los que eres propietario.
+- **Guarda las facturas**: exporta los documentos de facturación que necesites desde [Comfy Platform](https://platform.comfy.org/).
 
-- **Respalda tus datos**: Si usas Comfy Cloud, tus recursos se almacenan en tu cuenta, así que haz una copia de seguridad de los datos que quieras conservar. Si no usas Comfy Cloud, puedes consultar tu uso de API en [Comfy Platform](https://platform.comfy.org/)
-- **Cancela las suscripciones**: Asegúrate de cancelar todas las suscripciones activas para evitar cargos futuros
-- **Descarga las facturas**: Guarda copias del historial de pagos o las facturas que puedas necesitar
-- **Opciones alternativas**: Considera desactivar tu cuenta de forma temporal en lugar de eliminarla de forma permanente
+## Eliminar tu cuenta en Comfy Cloud
 
-## Eliminar tu cuenta de Comfy
+1. Abre **Settings** y luego **Account**.
+2. Haz clic en **Delete account**. El diálogo enumera lo que se elimina y todo lo que bloquea la eliminación, junto con el paso que resuelve cada bloqueo.
+3. Escribe tu dirección de correo electrónico para confirmar.
 
-Para eliminar de forma permanente tu cuenta de Comfy para ComfyUI, envía una solicitud de eliminación a [support@comfy.org](mailto:support@comfy.org).
-
-Incluye lo siguiente en tu correo electrónico:
-- La dirección de correo electrónico asociada a tu cuenta
-- Una declaración clara en la que solicites la eliminación de la cuenta (por ejemplo, "Solicito la eliminación de mi cuenta y de todos los datos personales asociados")
-
-Según el GDPR y otras regulaciones similares de protección de datos, tienes derecho a solicitar la eliminación de tus datos personales. Procesaremos tu solicitud en un plazo de 30 días y te enviaremos una confirmación cuando tu cuenta y tus datos se hayan eliminado de forma permanente.
+La aplicación cierra tu sesión e inicia la eliminación. No podrás volver a iniciar sesión en esa cuenta.
 
 <Note>
-Es posible que las versiones anteriores de la aplicación sigan mostrando un botón "Delete account" en la configuración de la cuenta. Este botón ya no funciona. Usa el proceso por correo electrónico descrito anteriormente.
+Si tu empresa administra la cuenta mediante inicio de sesión único, el diálogo te remite a soporte. Lo mismo ocurre cuando la eliminación por autoservicio no está habilitada en tu espacio de trabajo.
 </Note>
+
+## Eliminar tu cuenta por correo electrónico
+
+ComfyUI Desktop, los inicios de sesión con clave de API y las versiones anteriores muestran la dirección de soporte en lugar del botón. Escribe a [support@comfy.org](mailto:support@comfy.org) desde la dirección asociada a la cuenta y solicita que se eliminen la cuenta y sus datos personales.
+
+Según el GDPR y normativas similares, puedes solicitar la eliminación de tus datos personales. Procesamos la solicitud en un plazo de 30 días y te confirmamos cuando la cuenta y sus datos hayan desaparecido.
 
 ## Qué se elimina
 
-Cuando eliminas tu cuenta, los siguientes datos se eliminan de forma permanente:
+- Tu inicio de sesión y perfil
+- Los archivos que subes y las salidas generadas en tu espacio de trabajo personal
+- Las claves de API
+- Los créditos sin usar
 
-- Tu perfil de usuario y la información de la cuenta
-- Todos los flujos de trabajo y proyectos guardados
-- Las imágenes y salidas generadas
-- Las configuraciones y preferencias personalizadas
-- El historial de pagos y la información de facturación
-- Las claves de API y los tokens de acceso
+## Qué se conserva
+
+- Los flujos de trabajo que publicaste siguen en línea sin tu nombre
+- El contenido de los flujos de trabajo que guardaste se conserva, sin tu nombre
+- Los flujos de trabajo y archivos de los espacios de trabajo en equipo se quedan con el equipo, sin tu nombre
+- Los registros de facturación e impuestos que exige la ley
