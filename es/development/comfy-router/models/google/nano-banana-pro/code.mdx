@@ -2,13 +2,13 @@
 title: "Usa Nano Banana Pro con Comfy Router"
 description: "Fragmentos de Python, TypeScript y cURL para generar imágenes con Nano Banana Pro (Gemini 3 Pro Image) mediante Comfy Router, además de los campos de solicitud"
 sidebarTitle: "Nano Banana Pro"
-translationSourceHash: 00f69316
+translationSourceHash: 13481aab
 translationFrom: development/comfy-router/models/google/nano-banana-pro/code.mdx
 translationBlockHashes:
   "_intro": 34f7de08
   "Quick start": b78c780a
-  "Serving providers": caff9b45
-  "Schema": 7e3a247f
+  "Serving providers": e6e17697
+  "Schema": d9137039
   "Examples": 54f56549
 ---
 
@@ -219,10 +219,14 @@ Comfy Router sirve este modelo directamente, a menos que la solicitud indique ot
 
 - **Comfy** (predeterminado): `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image`
 - **fal**, como `fal/fal-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=fal`
+  - Límites: 1K
+  - Respaldo: si fal falla, la solicitud se reintenta una vez en Google (el proveedor predeterminado). Envía `fallback_provider=false` para desactivarlo. Las entradas rechazadas y las solicitudes BYOK no usan el respaldo.
 - **MiniMax**, como `minimax/minimax-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=minimax`
 - **Pika**, como `pika/pika-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=pika`
 - **Runware**, como `runware/runware-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=runware`
 - **WaveSpeed**, como `wavespeed/wavespeed-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=wavespeed`
+  - Límites: 1K, 2K
+  - Respaldo: si WaveSpeed falla, la solicitud se reintenta una vez en Google (el proveedor predeterminado). Envía `fallback_provider=false` para desactivarlo. Las entradas rechazadas y las solicitudes BYOK no usan el respaldo.
 
 `strict_mode` tiene como valor predeterminado `false`, así que Router traduce el cuerpo de la solicitud nativo documentado en esta página al esquema propio del proveedor y traduce la respuesta de vuelta. Consulta [`model_provider`, `strict_mode` y `fallback_provider`](/es/development/comfy-router/reference#post-v2modelsprovidermodel) en la Referencia de la API, y [Proveedores que sirven el modelo](/es/development/comfy-router/providers) para ver todos los modelos enrutados de esta forma.
 
@@ -292,6 +296,10 @@ Comfy Router sirve este modelo directamente, a menos que la solicitud indique ot
   Indica que esta parte es un paso de pensamiento/razonamiento del modelo.
 </ParamField>
 
+<ParamField body="contents[].parts[].toolCall" type="object">
+  Una llamada de herramienta que hizo el modelo, devuelta tal como la envía Google. Una tarea de imagen `SVG_LAYERING` devuelve su SVG en `toolCall.args.svg_code`.
+</ParamField>
+
 <ParamField body="contents[].role" type="string">
   Valores posibles: `user`, `model`
 </ParamField>
@@ -306,6 +314,10 @@ Comfy Router sirve este modelo directamente, a menos que la solicitud indique ot
 
 <ParamField body="generationConfig.imageConfig.aspectRatio" type="string">
   Relación de aspecto de las imágenes generadas
+</ParamField>
+
+<ParamField body="generationConfig.imageConfig.background" type="string">
+  Opcional. `TRANSPARENT` solicita un PNG con canal alfa y fondo transparente. Solo algunos modelos de imagen documentan este campo.
 </ParamField>
 
 <ParamField body="generationConfig.imageConfig.imageOutputOptions" type="object">
@@ -323,6 +335,10 @@ Comfy Router sirve este modelo directamente, a menos que la solicitud indique ot
 <ParamField body="generationConfig.imageConfig.imageSize" type="string">
 
   Opcional. Especifica el tamaño de las imágenes generadas. Los valores admitidos son 1K, 2K y 4K. Si no se especifica, el modelo usará el valor predeterminado 1K.
+</ParamField>
+
+<ParamField body="generationConfig.imageConfig.task" type="string">
+  Opcional. Solicita una tarea de imagen en lugar de una generación simple: `SVG_LAYERING` devuelve un SVG por capas editable en una parte `toolCall` (`toolCall.args.svg_code`), y `UPSCALE` aumenta la resolución de la imagen de entrada. Solo algunos modelos de imagen documentan este campo.
 </ParamField>
 
 <ParamField body="generationConfig.maxOutputTokens" type="integer">
@@ -619,6 +635,10 @@ Generado a partir del esquema que Router sirve en `GET /v2/models/vertexai/gemin
 
 <ResponseField name="candidates[].content.parts[].thought" type="boolean">
   Indica que esta parte es un paso de pensamiento/razonamiento del modelo.
+</ResponseField>
+
+<ResponseField name="candidates[].content.parts[].toolCall" type="object">
+  Una llamada de herramienta que hizo el modelo, devuelta tal como la envía Google. Una tarea de imagen `SVG_LAYERING` devuelve su SVG en `toolCall.args.svg_code`.
 </ResponseField>
 
 <ResponseField name="candidates[].content.role" type="string">

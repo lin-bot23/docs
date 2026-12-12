@@ -2,13 +2,13 @@
 title: "Usa Nano Banana 2 con Comfy Router"
 description: "Fragmentos de Python, TypeScript y cURL para generar imágenes con Nano Banana 2 (Gemini 3.1 Flash Image) a través de Comfy Router, y campos de la solicitud"
 sidebarTitle: "Nano Banana 2"
-translationSourceHash: 0ae09cf0
+translationSourceHash: ad1e293c
 translationFrom: development/comfy-router/models/google/nano-banana-2/code.mdx
 translationBlockHashes:
   "_intro": e6f85ac2
   "Quick start": 7fb17070
-  "Serving providers": a9deb946
-  "Schema": 8d10a051
+  "Serving providers": 9486c6dd
+  "Schema": 4d9ea62c
   "Examples": d294783d
 ---
 
@@ -220,6 +220,8 @@ Comfy Router sirve este modelo directamente, a menos que la solicitud indique ot
 
 - **Comfy** (predeterminado): `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image`
 - **fal**, como `fal/fal-nano-banana-2`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=fal`
+  - Límites: 0.5K, 1K
+  - Respaldo: si fal falla, la solicitud se reintenta una vez en Google (el proveedor predeterminado). Envía `fallback_provider=false` para desactivarlo. Las entradas rechazadas y las solicitudes BYOK no usan el respaldo.
 - **MiniMax**, como `minimax/minimax-nano-banana-2`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=minimax`
 - **Pika**, como `pika/pika-nano-banana-2`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=pika`
 - **Runware**, como `runware/runware-nano-banana-2`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=runware`
@@ -293,6 +295,10 @@ Comfy Router sirve este modelo directamente, a menos que la solicitud indique ot
   Indica que esta parte es un paso de pensamiento/razonamiento del modelo.
 </ParamField>
 
+<ParamField body="contents[].parts[].toolCall" type="object">
+  Una llamada de herramienta que hizo el modelo, devuelta tal como la envía Google. Una tarea de imagen `SVG_LAYERING` devuelve su SVG en `toolCall.args.svg_code`.
+</ParamField>
+
 <ParamField body="contents[].role" type="string">
   Valores posibles: `user`, `model`
 </ParamField>
@@ -309,6 +315,10 @@ Comfy Router sirve este modelo directamente, a menos que la solicitud indique ot
   Relación de aspecto de las imágenes generadas
 </ParamField>
 
+<ParamField body="generationConfig.imageConfig.background" type="string">
+  Opcional. `TRANSPARENT` solicita un PNG con canal alfa y fondo transparente. Solo algunos modelos de imagen documentan este campo.
+</ParamField>
+
 <ParamField body="generationConfig.imageConfig.imageOutputOptions" type="object">
   Opcional. El formato de salida de imagen para las imágenes generadas.
 </ParamField>
@@ -323,6 +333,10 @@ Comfy Router sirve este modelo directamente, a menos que la solicitud indique ot
 
 <ParamField body="generationConfig.imageConfig.imageSize" type="string">
   Opcional. Especifica el tamaño de las imágenes generadas. Los valores admitidos son 1K, 2K, 4K. Si no se especifica, el modelo usará el valor predeterminado 1K.
+</ParamField>
+
+<ParamField body="generationConfig.imageConfig.task" type="string">
+  Opcional. Solicita una tarea de imagen en lugar de una generación simple: `SVG_LAYERING` devuelve un SVG por capas editable en una parte `toolCall` (`toolCall.args.svg_code`), y `UPSCALE` aumenta la resolución de la imagen de entrada. Solo algunos modelos de imagen documentan este campo.
 </ParamField>
 
 <ParamField body="generationConfig.maxOutputTokens" type="integer">
@@ -619,6 +633,10 @@ Generado a partir del esquema que Router sirve en `GET /v2/models/vertexai/gemin
 
 <ResponseField name="candidates[].content.parts[].thought" type="boolean">
   Indica que esta parte es un paso de pensamiento o razonamiento del modelo.
+</ResponseField>
+
+<ResponseField name="candidates[].content.parts[].toolCall" type="object">
+  Una llamada de herramienta que hizo el modelo, devuelta tal como la envía Google. Una tarea de imagen `SVG_LAYERING` devuelve su SVG en `toolCall.args.svg_code`.
 </ResponseField>
 
 <ResponseField name="candidates[].content.role" type="string">

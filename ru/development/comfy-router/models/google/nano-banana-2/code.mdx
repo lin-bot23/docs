@@ -2,13 +2,13 @@
 title: "Использовать Nano Banana 2 с Comfy Router"
 description: "Сниппеты на Python, TypeScript и cURL для генерации изображений в Nano Banana 2 (Gemini 3.1 Flash Image) через Comfy Router, а также поля запроса"
 sidebarTitle: "Nano Banana 2"
-translationSourceHash: 0ae09cf0
+translationSourceHash: ad1e293c
 translationFrom: development/comfy-router/models/google/nano-banana-2/code.mdx
 translationBlockHashes:
   "_intro": e6f85ac2
   "Quick start": 7fb17070
-  "Serving providers": a9deb946
-  "Schema": 8d10a051
+  "Serving providers": 9486c6dd
+  "Schema": 4d9ea62c
   "Examples": d294783d
 ---
 
@@ -215,6 +215,8 @@ curl https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image/requests/$R
 
 - **Comfy** (по умолчанию): `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image`
 - **fal**, как `fal/fal-nano-banana-2`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=fal`
+  - Ограничения: 0.5K, 1K
+  - Резервный вариант: если fal завершается ошибкой, запрос один раз повторяется в Google (провайдер по умолчанию). Отправьте `fallback_provider=false`, чтобы отключить его. Отклонённые входные данные и BYOK-запросы не используют резервный вариант.
 - **MiniMax**, как `minimax/minimax-nano-banana-2`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=minimax`
 - **Pika**, как `pika/pika-nano-banana-2`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=pika`
 - **Runware**, как `runware/runware-nano-banana-2`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=runware`
@@ -288,6 +290,10 @@ curl https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image/requests/$R
   Указывает, что эта часть является шагом рассуждения модели.
 </ParamField>
 
+<ParamField body="contents[].parts[].toolCall" type="object">
+  Вызов инструмента, который сделала модель, возвращается в том виде, в каком его отправляет Google. Задача изображения `SVG_LAYERING` возвращает свой SVG в `toolCall.args.svg_code`.
+</ParamField>
+
 <ParamField body="contents[].role" type="string">
   Возможные значения: `user`, `model`
 </ParamField>
@@ -304,6 +310,10 @@ curl https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image/requests/$R
   Соотношение сторон сгенерированных изображений
 </ParamField>
 
+<ParamField body="generationConfig.imageConfig.background" type="string">
+  Необязательно. `TRANSPARENT` запрашивает PNG с альфа-каналом и прозрачным фоном. Это поле документируют только некоторые модели изображений.
+</ParamField>
+
 <ParamField body="generationConfig.imageConfig.imageOutputOptions" type="object">
   Необязательно. Формат вывода сгенерированных изображений.
 </ParamField>
@@ -318,6 +328,10 @@ curl https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image/requests/$R
 
 <ParamField body="generationConfig.imageConfig.imageSize" type="string">
   Необязательно. Задаёт размер сгенерированных изображений. Поддерживаемые значения: 1K, 2K, 4K. Если не указано, модель использует значение по умолчанию 1K.
+</ParamField>
+
+<ParamField body="generationConfig.imageConfig.task" type="string">
+  Необязательно. Запрашивает задачу изображения вместо обычной генерации: `SVG_LAYERING` возвращает редактируемый многослойный SVG в части `toolCall` (`toolCall.args.svg_code`), а `UPSCALE` увеличивает входное изображение. Это поле документируют только некоторые модели изображений.
 </ParamField>
 
 <ParamField body="generationConfig.maxOutputTokens" type="integer">
@@ -614,6 +628,10 @@ Top-P меняет то, как модель выбирает токены дл�
 
 <ResponseField name="candidates[].content.parts[].thought" type="boolean">
   Указывает, что эта часть является шагом размышления/рассуждения модели.
+</ResponseField>
+
+<ResponseField name="candidates[].content.parts[].toolCall" type="object">
+  Вызов инструмента, который сделала модель, возвращается в том виде, в каком его отправляет Google. Задача изображения `SVG_LAYERING` возвращает свой SVG в `toolCall.args.svg_code`.
 </ResponseField>
 
 <ResponseField name="candidates[].content.role" type="string">

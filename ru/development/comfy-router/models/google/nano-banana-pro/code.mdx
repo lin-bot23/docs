@@ -2,13 +2,13 @@
 title: "Использовать Nano Banana Pro с Comfy Router"
 description: "Сниппеты Python, TypeScript и cURL для генерации изображений Nano Banana Pro (Gemini 3 Pro Image) через Comfy Router и поля запроса."
 sidebarTitle: "Nano Banana Pro"
-translationSourceHash: 00f69316
+translationSourceHash: 13481aab
 translationFrom: development/comfy-router/models/google/nano-banana-pro/code.mdx
 translationBlockHashes:
   "_intro": 34f7de08
   "Quick start": b78c780a
-  "Serving providers": caff9b45
-  "Schema": 7e3a247f
+  "Serving providers": e6e17697
+  "Schema": d9137039
   "Examples": 54f56549
 ---
 
@@ -216,10 +216,14 @@ curl https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image/requests/$REQUE
 
 - **Comfy** (по умолчанию): `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image`
 - **fal**, как `fal/fal-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=fal`
+  - Ограничения: 1K
+  - Резервный вариант: если fal завершается ошибкой, запрос один раз повторяется в Google (провайдер по умолчанию). Отправьте `fallback_provider=false`, чтобы отключить его. Отклонённые входные данные и BYOK-запросы не используют резервный вариант.
 - **MiniMax**, как `minimax/minimax-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=minimax`
 - **Pika**, как `pika/pika-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=pika`
 - **Runware**, как `runware/runware-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=runware`
 - **WaveSpeed**, как `wavespeed/wavespeed-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=wavespeed`
+  - Ограничения: 1K, 2K
+  - Резервный вариант: если WaveSpeed завершается ошибкой, запрос один раз повторяется в Google (провайдер по умолчанию). Отправьте `fallback_provider=false`, чтобы отключить его. Отклонённые входные данные и BYOK-запросы не используют резервный вариант.
 
 `strict_mode` по умолчанию имеет значение false, поэтому Router преобразует нативное тело запроса, описанное на этой странице, в собственную схему провайдера и преобразует ответ обратно. См. [`model_provider`, `strict_mode` и `fallback_provider`](/ru/development/comfy-router/reference#post-v2modelsprovidermodel) в справочнике API и раздел [Провайдеры, обслуживающие модель](/ru/development/comfy-router/providers), где перечислены все модели, маршрутизируемые таким образом.
 
@@ -289,6 +293,10 @@ curl https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image/requests/$REQUE
   Указывает, что эта часть является шагом рассуждения модели.
 </ParamField>
 
+<ParamField body="contents[].parts[].toolCall" type="object">
+  Вызов инструмента, который сделала модель, возвращается в том виде, в каком его отправляет Google. Задача изображения `SVG_LAYERING` возвращает свой SVG в `toolCall.args.svg_code`.
+</ParamField>
+
 <ParamField body="contents[].role" type="string">
   Возможные значения: `user`, `model`
 </ParamField>
@@ -303,6 +311,10 @@ curl https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image/requests/$REQUE
 
 <ParamField body="generationConfig.imageConfig.aspectRatio" type="string">
   Соотношение сторон сгенерированных изображений
+</ParamField>
+
+<ParamField body="generationConfig.imageConfig.background" type="string">
+  Необязательно. `TRANSPARENT` запрашивает PNG с альфа-каналом и прозрачным фоном. Это поле документируют только некоторые модели изображений.
 </ParamField>
 
 <ParamField body="generationConfig.imageConfig.imageOutputOptions" type="object">
@@ -320,6 +332,10 @@ curl https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image/requests/$REQUE
 <ParamField body="generationConfig.imageConfig.imageSize" type="string">
 
   Необязательно. Задаёт размер сгенерированных изображений. Поддерживаются значения 1K, 2K, 4K. Если не указано, модель использует значение по умолчанию 1K.
+</ParamField>
+
+<ParamField body="generationConfig.imageConfig.task" type="string">
+  Необязательно. Запрашивает задачу изображения вместо обычной генерации: `SVG_LAYERING` возвращает редактируемый многослойный SVG в части `toolCall` (`toolCall.args.svg_code`), а `UPSCALE` увеличивает входное изображение. Это поле документируют только некоторые модели изображений.
 </ParamField>
 
 <ParamField body="generationConfig.maxOutputTokens" type="integer">
@@ -616,6 +632,10 @@ Top-P изменяет то, как модель выбирает токены �
 
 <ResponseField name="candidates[].content.parts[].thought" type="boolean">
   Указывает, что эта часть является шагом размышления/рассуждения модели.
+</ResponseField>
+
+<ResponseField name="candidates[].content.parts[].toolCall" type="object">
+  Вызов инструмента, который сделала модель, возвращается в том виде, в каком его отправляет Google. Задача изображения `SVG_LAYERING` возвращает свой SVG в `toolCall.args.svg_code`.
 </ResponseField>
 
 <ResponseField name="candidates[].content.role" type="string">

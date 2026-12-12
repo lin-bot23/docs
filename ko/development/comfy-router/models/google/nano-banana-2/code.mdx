@@ -2,12 +2,12 @@
 title: "Comfy Router로 Nano Banana 2 사용하기"
 description: "Comfy Router를 통해 HTTP로 Nano Banana 2(Gemini 3.1 Flash Image)로 이미지를 생성하기 위한 Python, TypeScript, cURL 스니펫과 요청 필드 및 결과 형태"
 sidebarTitle: "Nano Banana 2"
-translationSourceHash: 3ef4503d
+translationSourceHash: ad1e293c
 translationFrom: development/comfy-router/models/google/nano-banana-2/code.mdx
 translationBlockHashes:
   "_intro": e6f85ac2
   "Quick start": 7fb17070
-  "Serving providers": a9deb946
+  "Serving providers": 9486c6dd
   "Schema": 4d9ea62c
   "Examples": d294783d
 ---
@@ -224,6 +224,8 @@ curl https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image/requests/$R
 
 - **Comfy**(기본값): `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image`
 - **fal**, `fal/fal-nano-banana-2`로: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=fal`
+  - 제한: 0.5K, 1K
+  - 대체: fal가 실패하면 Google(기본 공급자)에서 요청이 한 번 재시도됩니다. `fallback_provider=false`를 보내면 선택 해제할 수 있습니다. 거부된 입력과 BYOK 요청은 대체되지 않습니다.
 - **MiniMax**, `minimax/minimax-nano-banana-2`로: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=minimax`
 - **Pika**, `pika/pika-nano-banana-2`로: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=pika`
 - **Runware**, `runware/runware-nano-banana-2`로: `POST https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image?model_provider=runware`
